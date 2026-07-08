@@ -17,10 +17,21 @@ import {
   useCIChecks,
   useActivity,
   useAddComment,
+  useReviewAction,
 } from "../lib/api";
 
+const getPrIdFromUrl = (): string => {
+  const match = window.location.pathname.match(/\/pulls\/(\d+)/) || window.location.pathname.match(/\/pull-requests\/(\d+)/);
+  return match ? match[1] : "379";
+};
+
 function DashboardContent() {
-  const [activePrId, setActivePrId] = useState<string>("379");
+  const [activePrId, setActivePrId] = useState<string>(getPrIdFromUrl());
+  const { triggerAction, isMutating: isActionLoading } = useReviewAction(activePrId);
+
+  const handleReviewAction = async (action: "approve" | "merge" | "flag" | "request-changes") => {
+    return triggerAction(action);
+  };
 
   // Call the typed api hooks
   const {
@@ -108,6 +119,8 @@ function DashboardContent() {
                 diff={diff}
                 isLoading={isLoadingPR || isLoadingDiff}
                 error={errorPR || errorDiff}
+                onAction={handleReviewAction}
+                isActionLoading={isActionLoading}
               />
             </div>
 

@@ -409,3 +409,47 @@ export function useAddComment(prId: string) {
 
   return { addComment, isMutating, error };
 }
+
+/**
+ * Mutation hook to execute a review action (approve, merge, flag, request-changes).
+ */
+export function useReviewAction(prId: string) {
+  const [isMutating, setIsMutating] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+
+  const triggerAction = useCallback(
+    async (action: "approve" | "merge" | "flag" | "request-changes"): Promise<unknown> => {
+      setIsMutating(true);
+      setError(null);
+
+      if (shouldUseMocks()) {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            setIsMutating(false);
+            resolve({ ok: true, action, pr_id: prId });
+          }, 150);
+        });
+      } else {
+        try {
+          const res = await apiFetch<unknown>(
+            `/pull-requests/${prId}/${action}`,
+            {
+              method: "POST",
+            },
+          );
+          setIsMutating(false);
+          return res;
+        } catch (err) {
+          const parsedErr = err instanceof Error ? err : new Error(String(err));
+          setError(parsedErr);
+          setIsMutating(false);
+          throw parsedErr;
+        }
+      }
+    },
+    [prId],
+  );
+
+  return { triggerAction, isMutating, error };
+}
+

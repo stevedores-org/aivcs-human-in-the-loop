@@ -17,6 +17,8 @@ interface PRDiffPanelProps {
   diff: PullRequestDiff | null;
   isLoading: boolean;
   error: Error | null;
+  onAction?: (actionName: "approve" | "merge" | "flag" | "request-changes") => Promise<unknown>;
+  isActionLoading?: boolean;
 }
 
 interface DiffLine {
@@ -83,6 +85,8 @@ export function PRDiffPanel({
   diff,
   isLoading,
   error,
+  onAction,
+  isActionLoading,
 }: PRDiffPanelProps) {
   const [selectedFileIdx, setSelectedFileIdx] = useState(0);
 
@@ -90,10 +94,23 @@ export function PRDiffPanel({
   const activeFile = files[selectedFileIdx];
   const diffLines = activeFile ? parsePatch(activeFile.patch) : [];
 
-  const handleAction = (actionName: string) => {
-    toast.success(`Action Executed: ${actionName} for PR #${pullRequest?.number ?? ""}`, {
-      description: `Successfully triggered ${actionName.toLowerCase()} flow.`,
-    });
+  const handleAction = async (actionName: "approve" | "merge" | "flag" | "request-changes") => {
+    if (onAction) {
+      try {
+        await onAction(actionName);
+        toast.success(`Action Executed: ${actionName} for PR #${pullRequest?.number ?? ""}`, {
+          description: `Successfully triggered ${actionName.toLowerCase()} flow.`,
+        });
+      } catch (err) {
+        toast.error(`Action Failed: ${actionName}`, {
+          description: err instanceof Error ? err.message : "Please try again.",
+        });
+      }
+    } else {
+      toast.success(`Action Executed: ${actionName} for PR #${pullRequest?.number ?? ""}`, {
+        description: `Successfully triggered ${actionName.toLowerCase()} flow.`,
+      });
+    }
   };
 
   if (isLoading) {
@@ -264,32 +281,36 @@ export function PRDiffPanel({
       {/* Actions */}
       <div className="px-3 py-2 border-t border-border flex items-center gap-2 shrink-0 flex-wrap">
         <button
-          onClick={() => handleAction("Request Changes")}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors cursor-pointer"
+          onClick={() => handleAction("request-changes")}
+          disabled={isActionLoading}
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 disabled:opacity-50 transition-colors cursor-pointer"
           style={{ fontSize: "11px" }}
         >
           <XCircle size={11} />
           Request Changes
         </button>
         <button
-          onClick={() => handleAction("Approve")}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded border border-green-500/30 bg-green-500/10 text-green-400 hover:bg-green-500/20 transition-colors cursor-pointer"
+          onClick={() => handleAction("approve")}
+          disabled={isActionLoading}
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded border border-green-500/30 bg-green-500/10 text-green-400 hover:bg-green-500/20 disabled:opacity-50 transition-colors cursor-pointer"
           style={{ fontSize: "11px" }}
         >
           <GitMerge size={11} />
           Approve
         </button>
         <button
-          onClick={() => handleAction("Merge")}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 transition-colors cursor-pointer"
+          onClick={() => handleAction("merge")}
+          disabled={isActionLoading}
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 transition-colors cursor-pointer"
           style={{ fontSize: "11px" }}
         >
           <GitMerge size={11} />
           Merge
         </button>
         <button
-          onClick={() => handleAction("Flag")}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded border border-amber-500/30 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition-colors cursor-pointer"
+          onClick={() => handleAction("flag")}
+          disabled={isActionLoading}
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded border border-amber-500/30 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 disabled:opacity-50 transition-colors cursor-pointer"
           style={{ fontSize: "11px" }}
         >
           <Flag size={11} />
