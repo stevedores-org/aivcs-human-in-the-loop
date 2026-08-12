@@ -113,7 +113,7 @@ When mapping lists of items (comments, activities, checks, or files), **never us
 Before pushing any commit to remote, contributors and automated agents must run local checks to ensure the build remains green.
 
 ### Recommended Tool: `local-ci`
-The repository is pre-configured with the [`local-ci`](https://github.com/stevedores-org/local-ci) tool. Run it at the root of the project:
+The repository is pre-configured with the [`local-ci`](aivcs://stevedores-org/local-ci) tool. Run it at the root of the project:
 ```bash
 local-ci
 ```

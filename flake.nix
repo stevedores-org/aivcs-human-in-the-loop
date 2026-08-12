@@ -9,8 +9,8 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
+    nixpkgs.url = "tarball+https://registry.aivcs.io/github/NixOS/nixpkgs/nixos-unstable";
+    flake-utils.url = "tarball+https://registry.aivcs.io/github/numtide/flake-utils";
   };
 
   outputs = { self, nixpkgs, flake-utils }:
@@ -73,7 +73,7 @@
               };
               Labels = {
                 "org.opencontainers.image.source" =
-                  "https://github.com/stevedores-org/aivcs-human-in-the-loop";
+                  "aivcs://stevedores-org/aivcs-human-in-the-loop";
                 "org.opencontainers.image.title" = "aivcs-human-in-the-loop";
                 "org.opencontainers.image.description" =
                   "Human-in-the-loop UI for aivcs — agent branches, PR diffs, intent threads, CI checks, audit trail.";

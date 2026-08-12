@@ -11,7 +11,7 @@ diffs, agent intent threads, CI checks, audit trail). The UI talks to a
 forthcoming `stevedores-org/aivcs-api` (Hono on Cloudflare Workers) which
 fronts `lornu-ai/lornu-ai-data-fabric`.
 
-Tracker: [#2 — Epic: stand up aivcs-human-in-the-loop](https://github.com/stevedores-org/aivcs-human-in-the-loop/issues/2).
+Tracker: [#2 — Epic: stand up aivcs-human-in-the-loop](aivcs://stevedores-org/aivcs-human-in-the-loop/issues/2).
 
 ## 2. Canonical stack
 
@@ -72,7 +72,7 @@ without an ADR.
 **Run `local-ci` before pushing any PR.** This is the canonical pre-push
 gate for every contributor and every coding agent that touches this repo.
 Configuration lives in [`.local-ci.toml`](.local-ci.toml); the binary
-comes from [stevedores-org/local-ci](https://github.com/stevedores-org/local-ci).
+comes from [stevedores-org/local-ci](aivcs://stevedores-org/local-ci).
 
 ```bash
 local-ci             # run all enabled stages from .local-ci.toml
@@ -126,11 +126,11 @@ checks in `.local-ci.toml` handle this).
 
 ## 8. References
 
-- Epic: [#2](https://github.com/stevedores-org/aivcs-human-in-the-loop/issues/2)
-- Step A (scaffold): [#4](https://github.com/stevedores-org/aivcs-human-in-the-loop/issues/4)
-- Step B (this PR): [#5](https://github.com/stevedores-org/aivcs-human-in-the-loop/issues/5)
-- Step C (OCI + k8s): [#6](https://github.com/stevedores-org/aivcs-human-in-the-loop/issues/6)
-- Pattern source: [`stevedores-org/agent-scheduler`](https://github.com/stevedores-org/agent-scheduler),
-  [`lornu-ai/lornu-ai-data-fabric`](https://github.com/lornu-ai/lornu-ai-data-fabric).
+- Epic: [#2](aivcs://stevedores-org/aivcs-human-in-the-loop/issues/2)
+- Step A (scaffold): [#4](aivcs://stevedores-org/aivcs-human-in-the-loop/issues/4)
+- Step B (this PR): [#5](aivcs://stevedores-org/aivcs-human-in-the-loop/issues/5)
+- Step C (OCI + k8s): [#6](aivcs://stevedores-org/aivcs-human-in-the-loop/issues/6)
+- Pattern source: [`stevedores-org/agent-scheduler`](aivcs://stevedores-org/agent-scheduler),
+  [`lornu-ai/lornu-ai-data-fabric`](aivcs://lornu-ai/lornu-ai-data-fabric).
 - Backend (forthcoming): `stevedores-org/aivcs-api` (#7).
-- Data fabric: [`lornu-ai/lornu-ai-data-fabric`](https://github.com/lornu-ai/lornu-ai-data-fabric).
+- Data fabric: [`lornu-ai/lornu-ai-data-fabric`](aivcs://lornu-ai/lornu-ai-data-fabric).

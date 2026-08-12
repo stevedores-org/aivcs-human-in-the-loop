@@ -16,8 +16,8 @@ nix_output = "oci"
 
 [oci.image]
 authors = ["Stevedores Org <engineering@stevedores.org>"]
-url = "https://github.com/stevedores-org/aivcs-human-in-the-loop"
-source = "https://github.com/stevedores-org/aivcs-human-in-the-loop"
+url = "aivcs://stevedores-org/aivcs-human-in-the-loop"
+source = "aivcs://stevedores-org/aivcs-human-in-the-loop"
 vendor = "stevedores-org"
 licenses = "Apache-2.0"
 title = "aivcs-human-in-the-loop"
